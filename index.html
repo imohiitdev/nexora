@@ -35,7 +35,7 @@ p{margin:0}a{color:inherit}button{font:inherit;cursor:pointer}
 .text-link:hover{text-decoration:underline;text-underline-offset:4px}
 
 /* Nav */
-nav{position:sticky;top:0;z-index:50;background:rgba(5,10,14,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:50;background:rgba(5,10,14,.88);backdrop-filter:blur(16px);border-bottom:0}
 .nav-in{display:flex;align-items:center;gap:28px;padding-top:13px;padding-bottom:13px}
 .logo{display:flex;align-items:center;gap:12px;font-weight:600;font-size:1.05rem;text-decoration:none;letter-spacing:-.02em;min-height:42px;white-space:nowrap}
 .logo-icon{width:43px;height:43px;border-radius:11px;object-fit:cover;flex:none;box-shadow:0 6px 18px rgba(0,0,0,.55),0 0 0 1px rgba(168,198,220,.28)}
@@ -60,9 +60,9 @@ nav{position:sticky;top:0;z-index:50;background:rgba(5,10,14,.88);backdrop-filte
 .nav-links a:hover{color:#fff}
 #progress{position:absolute;left:0;bottom:-1px;height:2px;background:var(--mint);width:0}
 /* Mobile menu button + panel (shown where the inline links hide) */
-.menu-btn{display:none;margin-left:auto;width:46px;height:46px;flex:none;border:1px solid var(--line2);border-radius:11px;background:rgba(16,26,33,.7);align-items:center;justify-content:center;flex-direction:column;gap:5px;padding:0}
+.menu-btn{display:none;margin-left:auto;width:46px;height:46px;flex:none;border:0;border-radius:11px;background:transparent;align-items:center;justify-content:center;flex-direction:column;gap:5px;padding:0}
 .menu-btn span{display:block;width:20px;height:2px;border-radius:2px;background:var(--ink);transition:transform .25s,opacity .2s}
-.menu-btn:hover{border-color:var(--mint)}
+.menu-btn:hover{background:rgba(168,198,220,.08)}
 .menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
 .menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
 .menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
@@ -349,9 +349,9 @@ footer a:hover{color:var(--mint)}
 @media (max-width:1080px){
   .nav-links{display:none}
   .menu-btn{display:inline-flex}
-  .mobile-menu{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;border-top:1px solid transparent;transition:grid-template-rows .32s ease,opacity .25s ease,border-color .25s ease,visibility 0s linear .32s}
+  .mobile-menu{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;border-top:0;transition:grid-template-rows .32s ease,opacity .25s ease,border-color .25s ease,visibility 0s linear .32s}
   .mobile-menu[hidden]{display:none}
-  .mobile-menu.open{grid-template-rows:1fr;opacity:1;visibility:visible;border-top-color:var(--line);transition:grid-template-rows .32s ease,opacity .25s ease,border-color .25s ease}
+  .mobile-menu.open{grid-template-rows:1fr;opacity:1;visibility:visible;border-top-color:transparent;transition:grid-template-rows .32s ease,opacity .25s ease,border-color .25s ease}
   .hero-grid,.demo-grid,.q-grid{grid-template-columns:1fr}
   .diagram-wrap{max-width:620px;margin:0 auto;width:100%}
   .sol-grid,.prod-grid,.ind-grid{grid-template-columns:1fr 1fr}
@@ -365,10 +365,16 @@ footer a:hover{color:var(--mint)}
 @media (max-width:680px){
   .wrap{padding:0 20px}
   section{padding:72px 0}
-  .hero-grid{padding-top:56px;padding-bottom:60px;gap:52px}
+  .hero-grid{padding-top:26px;padding-bottom:52px;gap:44px}
+  .nav-in{padding-top:9px;padding-bottom:9px}
+  .hero h1{margin:20px 0 14px}
+  .hero .lead{font-size:1rem;line-height:1.45}
+  .hero-ctas{margin-top:22px}
+  .hero .text-link{padding:6px 0;min-height:38px}
+  .hero-stats{margin-top:28px;padding-top:20px}
   .eyebrow{letter-spacing:.16em;font-size:.62rem;gap:10px}
   .eyebrow::before{width:22px;flex:none}
-  .hero h1{font-size:2.65rem}
+  .hero h1{font-size:2.38rem;line-height:1.08}
   .hero-ctas .btn{flex:1;padding:15px 12px;font-size:.93rem;white-space:nowrap}
   .hero-stats div{padding-right:16px;margin-right:16px}
   .hero-stats b{font-size:1.3rem}
@@ -393,10 +399,10 @@ footer a:hover{color:var(--mint)}
   .logo-lg{gap:13px}
   .logo-lg .logo-icon{width:50px;height:50px;border-radius:13px}
   .foot-wm img{width:196px}
-  .hero-brand{gap:13px}
-  .hero-brand .mark{height:54px}
+  .hero-brand{gap:11px}
+  .hero-brand .mark{height:42px}
   .hero-brand .wm{gap:7px}
-  .hero-brand .wm img{width:min(248px,58vw)}
+  .hero-brand .wm img{width:min(196px,52vw)}
   .hero-brand .brand-tag{font-size:.48rem;letter-spacing:.2em;white-space:normal;line-height:1.7}
   .brand-lockup .brand-tag{font-size:.58rem;letter-spacing:.26em;text-indent:.26em}
 }
@@ -444,7 +450,6 @@ footer a:hover{color:var(--mint)}
       </div>
       <h1>Every enquiry answered.<span class="line2">Every lead followed up.</span></h1>
       <p class="lead">Websites and AI systems built around how your local business actually runs.</p>
-      <p class="sub">From instant WhatsApp replies and online booking to follow-ups, reminders and review requests — Nexora connects the tools you already use, so no customer waits and no lead quietly disappears.</p>
       <div class="hero-ctas">
         <a class="btn btn-mint" href="https://wa.me/918800580097?text=Hi%20Nexora%2C%20I%20want%20my%20free%2015-minute%20automation%20audit." target="_blank" rel="noopener">Book my free audit →</a>
         <a class="btn btn-ghost" href="#products">Explore digital products →</a>
