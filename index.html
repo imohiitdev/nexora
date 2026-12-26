@@ -50,6 +50,7 @@
       linear-gradient(90deg,var(--line-soft) 1px,transparent 1px);
     background-size:28px 28px;
     -webkit-font-smoothing:antialiased;
+    overflow-x:clip;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
   }
   ::selection{background:var(--mark)}
@@ -192,7 +193,18 @@
   @keyframes mark-sweep{
     to{background-size:100% 54%}
   }
-  .hero .badge{animation:hero-words .6s ease .02s both}
+  .hero .badge{
+    --float-x:48px;
+    animation:hero-words .6s ease .02s both,badge-float 2.6s ease-in-out -1.3s infinite alternate;
+    will-change:translate;
+  }
+  @keyframes badge-float{
+    from{translate:calc(var(--float-x) * -1) 0}
+    to{translate:var(--float-x) 0}
+  }
+  @media (max-width:640px){
+    .hero .badge{--float-x:10px}
+  }
   .sub{
     margin:22px auto 0;max-width:640px;
     font-size:clamp(16.5px,2.2vw,19.5px);line-height:1.5;color:#3d3d36;text-wrap:balance;
