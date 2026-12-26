@@ -174,14 +174,33 @@
     font-size:clamp(42px,7.4vw,84px);line-height:1.02;
     font-weight:600;letter-spacing:-.038em;text-wrap:balance;
   }
+  h1 .w{
+    display:inline-block;opacity:0;
+    transform:translateY(.3em) rotate(.7deg);filter:blur(5px);
+    animation:word-in .72s cubic-bezier(.2,.75,.25,1) forwards;
+    animation-delay:var(--d,0s);will-change:transform,opacity,filter;
+  }
+  @keyframes word-in{
+    to{opacity:1;transform:translateY(0) rotate(0);filter:blur(0)}
+  }
   h1 mark{
     color:inherit;padding:0 .06em;
-    background:linear-gradient(transparent 36%,var(--mark) 36%,var(--mark) 90%,transparent 90%);
+    background:linear-gradient(var(--mark),var(--mark)) left 82% / 0% 54% no-repeat;
     -webkit-box-decoration-break:clone;box-decoration-break:clone;
+    animation:mark-sweep .8s cubic-bezier(.65,0,.25,1) .72s forwards;
   }
+  @keyframes mark-sweep{
+    to{background-size:100% 54%}
+  }
+  .hero .badge{animation:hero-words .6s ease .02s both}
   .sub{
     margin:22px auto 0;max-width:640px;
     font-size:clamp(16.5px,2.2vw,19.5px);line-height:1.5;color:#3d3d36;text-wrap:balance;
+    animation:hero-words .65s ease .82s both;
+  }
+  @keyframes hero-words{
+    from{opacity:0;transform:translateY(10px);filter:blur(4px)}
+    to{opacity:1;transform:translateY(0);filter:blur(0)}
   }
   .cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
   .cta-row .btn{min-height:54px;padding:15px 30px;font-size:16px}
@@ -190,6 +209,10 @@
     font-size:12px;letter-spacing:.06em;color:var(--muted);
     display:flex;gap:10px;justify-content:center;flex-wrap:wrap;
   }
+  .trust span{animation:hero-words .55s ease both}
+  .trust span:nth-child(1){animation-delay:.96s}
+  .trust span:nth-child(2){animation-delay:1.05s}
+  .trust span:nth-child(3){animation-delay:1.14s}
   .trust span::before{content:"✓ ";color:var(--green)}
 
   /* ---------- flow diagram ---------- */
@@ -213,6 +236,16 @@
   .node i::after{content:"";position:absolute;inset:3.5px;border-radius:50%;background:var(--ink)}
   .node b{display:block;margin-top:12px;font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:13px;letter-spacing:-.01em}
   .node span{display:block;margin-top:3px;font-size:12.5px;color:var(--muted)}
+  .node b,.node span{animation:node-words .55s cubic-bezier(.2,.75,.25,1) both}
+  .node:nth-child(1) b,.node:nth-child(1) span{animation-delay:1.05s}
+  .node:nth-child(2) b,.node:nth-child(2) span{animation-delay:1.20s}
+  .node:nth-child(3) b,.node:nth-child(3) span{animation-delay:1.35s}
+  .node:nth-child(4) b,.node:nth-child(4) span{animation-delay:1.50s}
+  .node:nth-child(5) b,.node:nth-child(5) span{animation-delay:1.65s}
+  @keyframes node-words{
+    from{opacity:0;transform:translateY(7px)}
+    to{opacity:1;transform:translateY(0)}
+  }
   .node span::before{content:"✓ ";color:var(--green);font-weight:600}
 
 
@@ -384,6 +417,10 @@
     .tools-set{flex-wrap:wrap;justify-content:center;padding-right:0}
     .tools-set[aria-hidden]{display:none}
     .tools-flow{-webkit-mask-image:none;mask-image:none}
+    h1 .w,.hero .badge,.sub,.trust span,.node b,.node span{
+      animation:none;opacity:1;transform:none;filter:none;
+    }
+    h1 mark{animation:none;background-size:100% 54%}
   }
 </style>
 </head>
@@ -430,7 +467,19 @@
       <span class="tag">FREE DEMO</span>
       See your homepage demo first, then decide&nbsp;→
     </a>
-    <h1>A website that doesn&rsquo;t just look good — <mark>it brings bookings.</mark></h1>
+    <h1 aria-label="A website that doesn’t just look good — it brings bookings.">
+      <span class="w" style="--d:.05s">A</span>
+      <span class="w" style="--d:.105s">website</span>
+      <span class="w" style="--d:.16s">that</span>
+      <span class="w" style="--d:.215s">doesn&rsquo;t</span>
+      <span class="w" style="--d:.27s">just</span>
+      <span class="w" style="--d:.325s">look</span>
+      <span class="w" style="--d:.38s">good</span>
+      <span class="w" style="--d:.435s">—</span>
+      <mark><span class="w" style="--d:.52s">it</span>
+      <span class="w" style="--d:.60s">brings</span>
+      <span class="w" style="--d:.68s">bookings.</span></mark>
+    </h1>
     <p class="sub">Nexora builds websites, WhatsApp booking and AI automation for clinics, salons, gyms and local businesses — so customers who find you on Google book with you directly.</p>
     <div class="cta-row">
       <a class="btn btn-dark" href="https://wa.me/918800580097?text=Hi%20Nexora%2C%20I%27d%20like%20a%20free%20demo%20for%20my%20business." target="_blank" rel="noopener">Get my free demo on WhatsApp&nbsp;→</a>
